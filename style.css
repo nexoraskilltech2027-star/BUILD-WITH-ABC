@@ -1,55 +1,44 @@
 /* ==========================================================================
-   Leak Aftermath — Claymorphism Design System (WCAG 2.2 AA)
-   Deep navy base (#151a33), soft puffy pastel cards (#c9bfff, #b8f2d8, #ffd3b6),
-   coral urgent buttons (#ff8a7a), Nunito font, and calm flat Panic Mode.
+   Leak Aftermath — Neumorphism Design System (WCAG 2.2 AA)
+   Single surface (#e4e9f2), dark ink (#1e2433), raised & inset shadows,
+   >= 3:1 borders on all interactive controls, flat high-contrast Panic Mode.
    ========================================================================== */
 
 :root {
-  /* Colour Tokens */
-  --surface-base: #151a33;
-  --surface-navy-card: #1e2547;
-  --text-light: #f4f6ff;
-  --text-muted-light: #d0d7f7;
-  --ink-dark: #151a33;
+  /* Surface & Text Tokens */
+  --surface: #e4e9f2;
+  --surface-flat: #ffffff;
+  --ink: #1e2433;
+  --ink-muted: #3b4459; /* >= 7:1 on #e4e9f2 */
+  --border-3to1: #5a647a; /* ~5.0:1 against #e4e9f2 (>= 3:1 required) */
 
-  --card-lavender: #c9bfff;
-  --card-mint: #b8f2d8;
-  --card-peach: #ffd3b6;
-  --coral: #ff8a7a;
-  --coral-hover: #ff9f91;
+  /* Action Colours */
+  --accent-blue: #2449b8;
+  --accent-blue-hover: #1c3a94;
+  --urgent-red: #b3261e;
+  --urgent-red-hover: #8f1d17;
+  --on-dark: #ffffff;
 
-  --border-subtle: rgba(255, 255, 255, 0.22);
-  --border-dark: rgba(21, 26, 51, 0.25);
+  /* Neumorphic Shadows */
+  --neu-light: #ffffff;
+  --neu-dark: #b8c0d0;
+  --neu-raised: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --neu-raised-sm: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light);
+  --neu-inset: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
 
-  /* Typography */
+  /* Typography, Spacing, Radius, Motion */
   --font-main: "Nunito", system-ui, -apple-system, sans-serif;
   --text-sm: 14px;
   --text-base: 16px;
   --text-lg: 18px;
-  --heading-lg: 32px;
-  --heading-md: 24px;
+  --heading-lg: 30px;
+  --heading-md: 23px;
   --heading-sm: 19px;
-
-  /* Spacing & Clay Geometry */
   --space-1: 16px;
   --space-2: 24px;
-  --radius-clay: 28px;
-  --radius-btn: 24px;
-  --motion-fast: 150ms ease;
-
-  /* Claymorphism Shadows: 1 soft outer + light top-left inner + dark bottom-right inner */
-  --clay-shadow:
-    0 12px 24px rgba(0, 0, 0, 0.35),
-    inset 0 4px 8px rgba(255, 255, 255, 0.65),
-    inset 0 -6px 12px rgba(21, 26, 51, 0.18);
-  --clay-shadow-hover:
-    0 16px 28px rgba(0, 0, 0, 0.42),
-    inset 0 5px 10px rgba(255, 255, 255, 0.75),
-    inset 0 -6px 12px rgba(21, 26, 51, 0.16);
-  --clay-shadow-press:
-    0 4px 10px rgba(0, 0, 0, 0.3),
-    inset 0 2px 6px rgba(21, 26, 51, 0.25),
-    inset 0 -3px 6px rgba(255, 255, 255, 0.4);
+  --radius-sm: 16px;
+  --radius-lg: 24px;
+  --motion-fast: 140ms ease;
 }
 
 *,
@@ -64,8 +53,8 @@ body {
   font-family: var(--font-main);
   font-size: var(--text-base);
   line-height: 1.55;
-  background-color: var(--surface-base);
-  color: var(--text-light);
+  background-color: var(--surface);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -82,10 +71,10 @@ body {
   position: absolute;
   left: -9999px;
   top: 0;
-  background-color: var(--card-peach);
-  color: var(--ink-dark);
+  background-color: var(--accent-blue);
+  color: var(--on-dark);
   padding: var(--space-1);
-  border-radius: var(--radius-btn);
+  border-radius: var(--radius-sm);
   font-weight: 800;
   text-decoration: none;
   z-index: 200;
@@ -94,17 +83,17 @@ body {
 .skip-link:focus {
   left: var(--space-1);
   top: var(--space-1);
-  outline: 3px solid var(--text-light);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--card-peach);
+  outline: 3px solid var(--accent-blue);
   outline-offset: 3px;
 }
 
 a {
-  color: var(--card-mint);
+  color: var(--accent-blue);
   font-weight: 700;
 }
 
@@ -113,8 +102,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--surface-navy-card);
-  border-bottom: 2px solid var(--coral);
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--urgent-red);
   padding: 10px var(--space-1);
 }
 
@@ -127,11 +116,11 @@ a {
   width: 100%;
   min-height: 48px;
   padding: 10px var(--space-1);
-  background-color: var(--coral);
-  color: var(--ink-dark);
-  border: 2px solid var(--ink-dark);
-  border-radius: var(--radius-btn);
-  box-shadow: var(--clay-shadow);
+  background-color: var(--urgent-red);
+  color: var(--on-dark);
+  border: 2px solid var(--urgent-red);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--neu-raised-sm);
   font-family: var(--font-main);
   font-size: var(--text-base);
   font-weight: 800;
@@ -140,23 +129,23 @@ a {
 }
 
 .emergency-btn:hover {
-  background-color: var(--coral-hover);
-  transform: translateY(-2px);
+  background-color: var(--urgent-red-hover);
 }
 
 .emergency-btn:active {
-  transform: translateY(2px) scale(0.98);
-  box-shadow: var(--clay-shadow-press);
+  box-shadow: var(--neu-inset);
+  transform: translateY(1px);
 }
 
 .emergency-panel {
   max-width: 780px;
   margin: var(--space-1) auto 0;
-  background-color: var(--card-peach);
-  color: var(--ink-dark);
-  border-radius: var(--radius-clay);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--urgent-red);
+  border-radius: var(--radius-lg);
   padding: var(--space-1);
-  box-shadow: var(--clay-shadow);
+  box-shadow: var(--neu-raised);
 }
 
 .emergency-panel[hidden] {
@@ -166,10 +155,6 @@ a {
 .emergency-panel p {
   margin: 0 0 12px;
   font-weight: 700;
-}
-
-.emergency-panel a {
-  color: var(--ink-dark);
 }
 
 .emergency-actions {
@@ -192,7 +177,7 @@ a {
 .site-kicker {
   margin: 0 0 4px;
   font-size: var(--text-sm);
-  color: var(--card-mint);
+  color: var(--accent-blue);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 800;
@@ -203,23 +188,25 @@ a {
   font-size: var(--heading-lg);
   font-weight: 800;
   line-height: 1.2;
-  color: var(--text-light);
+  color: var(--ink);
 }
 
 .site-subtitle {
   margin: 0;
   font-size: var(--text-base);
-  color: var(--text-muted-light);
+  color: var(--ink-muted);
 }
 
 .safety-note {
-  background-color: var(--card-mint);
-  color: var(--ink-dark);
-  border-radius: var(--radius-clay);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-3to1);
+  border-left: 5px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
   padding: var(--space-1);
   margin-bottom: var(--space-2);
   font-weight: 700;
-  box-shadow: var(--clay-shadow);
+  box-shadow: var(--neu-raised-sm);
 }
 
 .section-block {
@@ -229,23 +216,23 @@ a {
 .section-heading {
   font-size: var(--heading-md);
   font-weight: 800;
-  color: var(--text-light);
+  color: var(--ink);
   margin: 0 0 6px;
 }
 
 .section-helper {
   margin: 0 0 var(--space-1);
-  color: var(--text-muted-light);
+  color: var(--ink-muted);
 }
 
 .divider {
   border: 0;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--neu-dark);
   margin: var(--space-2) 0;
 }
 
 /* ==========================================================================
-   Clay Buttons (lift on hover, squish on press)
+   Neumorphic Buttons (visible >= 3:1 border + raised/inset shadows)
    ========================================================================== */
 .btn {
   display: inline-flex;
@@ -254,41 +241,58 @@ a {
   width: 100%;
   min-height: 52px;
   padding: 12px var(--space-1);
-  border-radius: var(--radius-btn);
-  border: 2px solid var(--ink-dark);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-3to1);
   font-family: var(--font-main);
   font-size: var(--text-base);
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
   text-align: center;
-  box-shadow: var(--clay-shadow);
+  box-shadow: var(--neu-raised-sm);
   transition: transform var(--motion-fast), box-shadow var(--motion-fast), background-color var(--motion-fast);
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-shadow-hover);
+  transform: translateY(-1px);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(2px) scale(0.98);
-  box-shadow: var(--clay-shadow-press);
+  box-shadow: var(--neu-inset);
+  transform: translateY(1px);
 }
 
 .btn-primary {
-  background-color: var(--card-lavender);
-  color: var(--ink-dark);
+  background-color: var(--accent-blue);
+  color: var(--on-dark);
+  border-color: var(--accent-blue);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
 }
 
 .btn-secondary {
-  background-color: var(--card-mint);
-  color: var(--ink-dark);
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-3to1);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
 }
 
 .btn-danger {
-  background-color: var(--coral);
-  color: var(--ink-dark);
+  background-color: var(--urgent-red);
+  color: var(--on-dark);
+  border-color: var(--urgent-red);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--urgent-red-hover);
+  border-color: var(--urgent-red-hover);
 }
 
 .btn:disabled,
@@ -304,13 +308,13 @@ a {
 }
 
 .error-text {
-  color: var(--coral);
+  color: var(--urgent-red);
   font-weight: 800;
   margin: 8px 0 0;
 }
 
 /* ==========================================================================
-   Multi-select Clay Cards ("What leaked?")
+   Multi-select Cards (Raised default, Inset + Tick when selected)
    ========================================================================== */
 .choice-grid {
   display: grid;
@@ -326,40 +330,30 @@ a {
   width: 100%;
   min-height: 68px;
   padding: var(--space-1);
-  background-color: var(--card-lavender);
-  color: var(--ink-dark);
-  border: 2px solid var(--ink-dark);
-  border-radius: var(--radius-clay);
-  box-shadow: var(--clay-shadow);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-raised);
   text-align: left;
   font-family: var(--font-main);
   font-size: var(--text-base);
   font-weight: 800;
   cursor: pointer;
-  transition: transform var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast);
-}
-
-.choice-card:nth-child(3n + 2) {
-  background-color: var(--card-mint);
-}
-
-.choice-card:nth-child(3n + 3) {
-  background-color: var(--card-peach);
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast), border-color var(--motion-fast);
 }
 
 .choice-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-shadow-hover);
+  border-color: var(--accent-blue);
 }
 
-.choice-card:active {
-  transform: translateY(2px) scale(0.98);
-  box-shadow: var(--clay-shadow-press);
+.choice-card:active,
+.choice-card[aria-pressed="true"] {
+  box-shadow: var(--neu-inset);
 }
 
 .choice-card[aria-pressed="true"] {
-  outline: 3px solid var(--text-light);
-  outline-offset: 2px;
+  border-color: var(--accent-blue);
 }
 
 .choice-check {
@@ -367,19 +361,21 @@ a {
   height: 26px;
   flex-shrink: 0;
   margin-top: 2px;
-  border: 2px solid var(--ink-dark);
+  border: 2px solid var(--border-3to1);
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(255, 255, 255, 0.75);
-  color: var(--ink-dark);
+  background-color: var(--surface);
+  box-shadow: var(--neu-inset);
+  color: var(--on-dark);
   font-weight: 800;
 }
 
 .choice-card[aria-pressed="true"] .choice-check {
-  background-color: var(--ink-dark);
-  color: var(--text-light);
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  box-shadow: none;
 }
 
 .choice-text {
@@ -391,20 +387,20 @@ a {
 .choice-desc {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--ink-dark);
+  color: var(--ink-muted);
   margin-top: 2px;
 }
 
 /* ==========================================================================
-   Panic Mode — Plain, Calm, Little Shadow, NO Animation
+   Panic Mode — Flat, High Contrast, Animation-Free
    ========================================================================== */
 .panic-section {
-  background-color: var(--surface-navy-card);
-  border: 2px solid var(--coral);
-  border-radius: 16px;
+  background-color: var(--surface-flat);
+  border: 2px solid var(--urgent-red);
+  border-radius: var(--radius-sm);
   padding: var(--space-1);
   margin-bottom: var(--space-2);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 
 .panic-section,
@@ -419,60 +415,57 @@ a {
 .panic-heading {
   margin: 0 0 4px;
   font-size: var(--heading-md);
-  color: var(--coral);
+  color: var(--urgent-red);
 }
 
 .panic-helper {
   margin: 0 0 12px;
   font-size: var(--text-sm);
-  color: var(--text-muted-light);
+  color: var(--ink);
 }
 
 .panic-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 .panic-choice-btn {
   width: 100%;
   min-height: 52px;
   padding: 12px var(--space-1);
-  background-color: var(--coral);
-  color: var(--ink-dark);
-  border: 2px solid var(--ink-dark);
-  border-radius: 14px;
+  background-color: var(--urgent-red);
+  color: var(--on-dark);
+  border: 2px solid var(--urgent-red);
+  border-radius: var(--radius-sm);
   font-family: var(--font-main);
   font-size: var(--text-base);
   font-weight: 800;
   cursor: pointer;
+  box-shadow: none;
 }
 
 .panic-choice-btn[aria-expanded="true"] {
-  background-color: var(--card-peach);
+  background-color: var(--ink);
+  border-color: var(--ink);
 }
 
 .panic-panel {
   margin-top: 14px;
-  background-color: var(--surface-base);
-  color: var(--text-light);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
+  background-color: var(--surface-flat);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
   padding: var(--space-1);
+  box-shadow: none;
 }
 
 .panic-panel[hidden] {
   display: none;
 }
 
-.panic-panel a {
-  color: var(--card-mint);
-}
-
-.panic-panel .btn-danger {
+.panic-panel .btn {
   box-shadow: none;
-  border-radius: 14px;
-  color: var(--ink-dark);
 }
 
 .panic-panel-header {
@@ -486,25 +479,28 @@ a {
 .panic-panel-title {
   margin: 0;
   font-size: var(--heading-sm);
-  color: var(--coral);
+  color: var(--urgent-red);
 }
 
 .panic-step-badge {
   display: inline-block;
   font-size: var(--text-sm);
   font-weight: 800;
-  color: var(--card-peach);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 2px 8px;
+  border-radius: 8px;
   margin-bottom: 4px;
 }
 
 .panic-close-btn {
-  background-color: var(--surface-navy-card);
-  color: var(--text-light);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  background-color: var(--surface-flat);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
   padding: 6px 12px;
   font-family: var(--font-main);
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -532,33 +528,27 @@ a {
 
 .panic-nav-row .btn {
   flex: 1;
-  box-shadow: none;
-  border-radius: 14px;
 }
 
 .panic-1930-always {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ink);
 }
 
 /* ==========================================================================
-   Clay Cards, Scam Demo, Tools, Layers
+   Raised Cards, Tools, Layers & Scam Demo
    ========================================================================== */
 .card-box,
 .result-card,
 .empty-state {
-  background-color: var(--card-peach);
-  color: var(--ink-dark);
-  border-radius: var(--radius-clay);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-lg);
   padding: var(--space-1);
   margin-bottom: var(--space-2);
-  box-shadow: var(--clay-shadow);
-}
-
-.card-box a,
-.result-card a {
-  color: var(--ink-dark);
+  box-shadow: var(--neu-raised);
 }
 
 .tool-list {
@@ -574,22 +564,12 @@ a {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-radius: var(--radius-clay);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-lg);
   padding: var(--space-1);
-  color: var(--ink-dark);
-  box-shadow: var(--clay-shadow);
-}
-
-.clay-lavender {
-  background-color: var(--card-lavender);
-}
-
-.clay-mint {
-  background-color: var(--card-mint);
-}
-
-.clay-peach {
-  background-color: var(--card-peach);
+  box-shadow: var(--neu-raised);
 }
 
 .tool-header {
@@ -602,20 +582,23 @@ a {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
-  background-color: rgba(255, 255, 255, 0.55);
+  background-color: var(--surface);
+  border: 1px solid var(--border-3to1);
   border-radius: 14px;
   padding: 4px;
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 4px 8px rgba(21, 26, 51, 0.15);
+  box-shadow: var(--neu-raised-sm);
 }
 
 .tool-num {
   font-size: var(--text-sm);
   font-weight: 800;
+  color: var(--accent-blue);
   letter-spacing: 0.04em;
 }
 
 .tool-desc {
   margin: 0;
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
@@ -626,19 +609,12 @@ a {
 }
 
 .layer-card {
-  background-color: var(--card-lavender);
-  color: var(--ink-dark);
-  border-radius: var(--radius-clay);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-lg);
   padding: var(--space-1);
-  box-shadow: var(--clay-shadow);
-}
-
-.layer-card:nth-child(2) {
-  background-color: var(--card-mint);
-}
-
-.layer-card:nth-child(3) {
-  background-color: var(--card-peach);
+  box-shadow: var(--neu-raised);
 }
 
 .layer-card h3 {
@@ -650,11 +626,12 @@ a {
 .layer-card p {
   margin: 0;
   font-size: var(--text-sm);
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
 /* ==========================================================================
-   Motion Graphics (Clay restyled, transform & opacity only)
+   Motion Graphics (Neumorphic, transform & opacity only)
    ========================================================================== */
 .hero-row {
   display: flex;
@@ -673,10 +650,11 @@ a {
   width: 92px;
   height: 92px;
   flex-shrink: 0;
-  background-color: var(--surface-navy-card);
-  border-radius: 26px;
+  background-color: var(--surface);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-lg);
   padding: 8px;
-  box-shadow: var(--clay-shadow);
+  box-shadow: var(--neu-raised);
 }
 
 .hero-shield-left,
@@ -708,23 +686,19 @@ a {
 .anim-pause-btn {
   min-height: 44px;
   padding: 8px 16px;
-  background-color: var(--card-peach);
-  color: var(--ink-dark);
-  border: 2px solid var(--ink-dark);
-  border-radius: var(--radius-btn);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-sm);
   font-family: var(--font-main);
   font-size: var(--text-sm);
   font-weight: 800;
   cursor: pointer;
-  box-shadow: var(--clay-shadow);
-}
-
-.anim-pause-btn:hover {
-  transform: translateY(-2px);
+  box-shadow: var(--neu-raised-sm);
 }
 
 .anim-pause-btn:active {
-  transform: translateY(2px) scale(0.98);
+  box-shadow: var(--neu-inset);
 }
 
 @keyframes dotDriftOne {
@@ -751,15 +725,16 @@ a {
   100% { transform: translateX(4px); opacity: 0.7; }
 }
 
-/* Scam Message Demo */
+/* Scam Message Demo (Inset box) */
 .quiz-message-box {
   position: relative;
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.65);
-  border: 2px solid var(--ink-dark);
-  border-radius: 20px;
+  background-color: var(--surface);
+  border: 2px solid var(--border-3to1);
+  border-radius: var(--radius-sm);
   padding: 14px;
   margin-bottom: 14px;
+  box-shadow: var(--neu-inset);
 }
 
 .scam-label {
@@ -767,7 +742,7 @@ a {
   font-size: var(--text-sm);
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--ink-dark);
+  color: var(--urgent-red);
 }
 
 .quiz-message-text {
@@ -781,7 +756,7 @@ a {
   right: 0;
   top: 0;
   height: 3px;
-  background-color: var(--ink-dark);
+  background-color: var(--accent-blue);
   opacity: 0;
   pointer-events: none;
 }
@@ -803,10 +778,10 @@ a {
 }
 
 .quiz-feedback {
-  border-radius: 20px;
+  border-radius: var(--radius-sm);
   padding: 14px;
-  border: 2px solid var(--ink-dark);
-  background-color: rgba(255, 255, 255, 0.75);
+  border: 2px solid var(--border-3to1);
+  background-color: var(--surface-flat);
 }
 
 .quiz-feedback.is-revealing .rule-list li {
@@ -836,13 +811,13 @@ a {
 
 .layer-ring-track {
   fill: none;
-  stroke: rgba(21, 26, 51, 0.2);
+  stroke: var(--neu-dark);
   stroke-width: 3.5;
 }
 
 .layer-ring-fill {
   fill: none;
-  stroke: var(--ink-dark);
+  stroke: var(--accent-blue);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-dasharray: 100;
@@ -856,29 +831,33 @@ a {
   stroke-dashoffset: 0;
 }
 
-/* Subpage Compatibility (kept working until restyled in Step 2) */
+/* Subpage Compatibility (kept working until restyled after OK) */
 .back-link { display: inline-block; margin-bottom: 14px; }
 .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.checklist-item { background-color: rgba(255, 255, 255, 0.7); border: 2px solid var(--ink-dark); border-radius: 18px; padding: 12px; color: var(--ink-dark); }
-.checklist-item.is-done { background-color: var(--card-mint); }
+.checklist-item { background-color: var(--surface); border: 2px solid var(--border-3to1); border-radius: var(--radius-sm); padding: 12px; box-shadow: var(--neu-raised-sm); }
+.checklist-item.is-done { box-shadow: var(--neu-inset); border-color: var(--accent-blue); }
 .checklist-label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-.checklist-checkbox { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--ink-dark); }
+.checklist-checkbox { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--accent-blue); }
 .input-label { display: block; font-weight: 800; margin-bottom: 8px; }
 .password-row { display: flex; gap: 8px; margin-bottom: 14px; }
-.text-input { flex: 1; min-width: 0; width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid var(--ink-dark); border-radius: var(--radius-btn); font-family: var(--font-main); font-size: var(--text-base); background-color: #ffffff; color: var(--ink-dark); }
-.toggle-vis-btn { min-height: 50px; padding: 0 14px; border: 2px solid var(--ink-dark); border-radius: var(--radius-btn); background-color: var(--card-lavender); color: var(--ink-dark); font-family: var(--font-main); font-weight: 800; cursor: pointer; }
-.status-box { border-radius: 20px; padding: 14px; margin-top: 14px; border: 2px solid var(--ink-dark); background-color: rgba(255, 255, 255, 0.85); color: var(--ink-dark); }
+.text-input { flex: 1; min-width: 0; width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid var(--border-3to1); border-radius: var(--radius-sm); font-family: var(--font-main); font-size: var(--text-base); background-color: var(--surface); color: var(--ink); box-shadow: var(--neu-inset); }
+.toggle-vis-btn { min-height: 50px; padding: 0 14px; border: 2px solid var(--border-3to1); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--ink); font-family: var(--font-main); font-weight: 800; cursor: pointer; box-shadow: var(--neu-raised-sm); }
+.status-box { border-radius: var(--radius-sm); padding: 14px; margin-top: 14px; border: 2px solid var(--border-3to1); background-color: var(--surface-flat); color: var(--ink); }
 .status-box[hidden] { display: none; }
-.loading-row { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 800; color: var(--ink-dark); }
+.loading-row { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 800; color: var(--accent-blue); }
 .loading-row[hidden] { display: none; }
-.loading-spinner { width: 18px; height: 18px; border: 2px solid rgba(21, 26, 51, 0.25); border-top-color: var(--ink-dark); border-radius: 50%; animation: spinLoader 700ms linear infinite; }
+.loading-spinner { width: 18px; height: 18px; border: 2px solid var(--neu-dark); border-top-color: var(--accent-blue); border-radius: 50%; animation: spinLoader 700ms linear infinite; }
 @keyframes spinLoader { to { transform: rotate(360deg); } }
-.urgent-1930-box { background-color: var(--coral); color: var(--ink-dark); border: 2px solid var(--ink-dark); border-radius: var(--radius-clay); padding: var(--space-1); margin-bottom: var(--space-2); }
-.file-input { display: block; width: 100%; padding: 14px; border: 2px dashed var(--ink-dark); border-radius: 20px; background-color: rgba(255, 255, 255, 0.7); color: var(--ink-dark); font-family: var(--font-main); }
+.urgent-1930-box { background-color: var(--surface-flat); color: var(--ink); border: 2px solid var(--urgent-red); border-radius: var(--radius-sm); padding: var(--space-1); margin-bottom: var(--space-2); }
+.file-input { display: block; width: 100%; padding: 14px; border: 2px dashed var(--border-3to1); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--ink); font-family: var(--font-main); box-shadow: var(--neu-inset); }
 .image-preview-wrap { margin-top: 14px; text-align: center; }
-.image-preview { max-width: 100%; max-height: 280px; border-radius: 20px; border: 2px solid var(--ink-dark); }
-.meta-box { margin-top: 14px; background-color: rgba(255, 255, 255, 0.7); border-radius: 20px; padding: 14px; }
+.image-preview { max-width: 100%; max-height: 280px; border-radius: var(--radius-sm); border: 2px solid var(--border-3to1); }
+.meta-box { margin-top: 14px; background-color: var(--surface); border: 2px solid var(--border-3to1); border-radius: var(--radius-sm); padding: 14px; box-shadow: var(--neu-inset); }
 .consent-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; cursor: pointer; font-weight: 700; }
+.code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background-color: var(--surface); border: 2px solid var(--border-3to1); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; flex-wrap: wrap; box-shadow: var(--neu-raised-sm); }
+.code-info { flex: 1; min-width: 0; }
+.code-value { display: inline-block; font-size: 1.1rem; font-weight: 800; color: var(--ink); background-color: var(--surface-flat); padding: 2px 10px; border-radius: 8px; border: 1px solid var(--border-3to1); margin-right: 8px; }
+.copy-btn { min-height: 44px; padding: 8px 16px; background-color: var(--accent-blue); color: var(--on-dark); border: 2px solid var(--accent-blue); border-radius: var(--radius-sm); font-family: var(--font-main); font-weight: 800; cursor: pointer; }
 
 @media (min-width: 600px) {
   .choice-grid,
@@ -913,55 +892,4 @@ a {
   body { background-color: #ffffff; color: #000000; }
   .skip-link, .emergency-bar, .back-link, .panic-grid, .panic-close-btn, .panic-nav-row, .panic-1930-always, #home-heading, #home-helper, #leak-choice-grid, #show-plan-btn, #scam-demo-section, #tools-section, #layers-section, .divider { display: none !important; }
   .panic-section, .panic-panel { border: none; box-shadow: none; background: #ffffff; color: #000000; }
-}
-
-/* Call Forwarding Code Rows */
-.code-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background-color: rgba(255, 255, 255, 0.78);
-  border: 2px solid var(--ink-dark);
-  border-radius: 18px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
-
-.code-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.code-value {
-  display: inline-block;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--ink-dark);
-  background-color: var(--card-peach);
-  padding: 2px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--ink-dark);
-  margin-right: 8px;
-}
-
-.copy-btn {
-  min-height: 44px;
-  padding: 8px 16px;
-  background-color: var(--card-lavender);
-  color: var(--ink-dark);
-  border: 2px solid var(--ink-dark);
-  border-radius: 14px;
-  font-family: var(--font-main);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.copy-btn:hover {
-  transform: translateY(-1px);
-}
-
-.copy-btn:active {
-  transform: translateY(1px);
 }
