@@ -247,6 +247,103 @@ const CONTENT = {
               ]
             }
           ]
+        },
+
+        calls: {
+          buttonLabel: "My calls are forwarded",
+          screens: [
+            {
+              title: "Step 1: First 3 urgent actions",
+              intro: "Do these right now if someone tricked you into dialling a forwarding code:",
+              items: [
+                {
+                  text: "Stop all call forwarding right away: dial ##002# on Airtel, Vi, or BSNL — or dial *413 on Jio.",
+                  sourceLabel: "Jio / Vi Official Support",
+                  sourceUrl: "https://www.jio.com/",
+                  needsChecking: false
+                },
+                {
+                  text: "Never dial *21*, *61*, *67*, or *401* followed by a number because a caller asked you to.",
+                  sourceLabel: "Jio / Airtel Official Support",
+                  sourceUrl: "https://www.airtel.in/",
+                  needsChecking: false
+                },
+                {
+                  text: "If any money left your bank or UPI, call 1930 immediately and report at cybercrime.gov.in.",
+                  sourceLabel: "National Cyber Crime Portal",
+                  sourceUrl: "https://www.cybercrime.gov.in/",
+                  needsChecking: false
+                }
+              ]
+            },
+            {
+              title: "Step 2: Secure your accounts & operator",
+              intro: "Make sure no one used forwarded OTP calls to enter your accounts:",
+              items: [
+                {
+                  text: "Check your bank, UPI, and email accounts for logins or transactions you did not make.",
+                  sourceLabel: "RBI Guidelines",
+                  sourceUrl: "https://www.rbi.org.in/",
+                  needsChecking: false
+                },
+                {
+                  text: "Call your mobile operator's official customer care to confirm call forwarding is completely off.",
+                  sourceLabel: "Sanchar Saathi",
+                  sourceUrl: "https://sancharsaathi.gov.in/",
+                  needsChecking: true
+                },
+                {
+                  text: "Remember: turning off forwarding does NOT detect call tapping or spyware.",
+                  sourceLabel: "CERT-In",
+                  sourceUrl: "https://www.cert-in.org.in/",
+                  needsChecking: false
+                }
+              ]
+            },
+            {
+              title: "Step 3: Save your evidence",
+              intro: "Keep these details before deleting call logs or messages:",
+              items: [
+                {
+                  text: "Take screenshots of the forwarding number (if shown), SMS messages, or bank alerts.",
+                  sourceLabel: "National Cyber Crime Portal",
+                  sourceUrl: "https://www.cybercrime.gov.in/",
+                  needsChecking: true
+                },
+                {
+                  text: "Save the caller's phone number and report fraud calls on Chakshu (Sanchar Saathi).",
+                  sourceLabel: "Sanchar Saathi — Chakshu",
+                  sourceUrl: "https://sancharsaathi.gov.in/",
+                  needsChecking: false
+                }
+              ]
+            },
+            {
+              title: "Step 4: Final checklist",
+              intro: "Tick off what you have finished, and save or print a copy if needed:",
+              isChecklist: true,
+              items: [
+                {
+                  text: "Dialled ##002# (Airtel/Vi/BSNL) or *413 (Jio) to stop all call forwarding.",
+                  sourceLabel: "Operator Support",
+                  sourceUrl: "https://www.jio.com/",
+                  needsChecking: false
+                },
+                {
+                  text: "Checked bank/UPI accounts and called 1930 if money was lost.",
+                  sourceLabel: "National Cyber Crime Portal",
+                  sourceUrl: "https://www.cybercrime.gov.in/",
+                  needsChecking: false
+                },
+                {
+                  text: "Reported the scam caller on Chakshu (Sanchar Saathi).",
+                  sourceLabel: "Sanchar Saathi — Chakshu",
+                  sourceUrl: "https://sancharsaathi.gov.in/",
+                  needsChecking: false
+                }
+              ]
+            }
+          ]
         }
       }
     },
@@ -284,6 +381,7 @@ const CONTENT = {
       imageCheckButton: "Check an image",
       evidenceButton: "Save my evidence",
       spotScamButton: "Practice spotting scams",
+      callForwardButton: "Check call forwarding",
       scamDemo: {
         heading: "Spot a made-up scam message",
         helper: "Test your instinct on this made-up example before it happens to you.",
@@ -1004,6 +1102,103 @@ const CONTENT = {
           sourceLabel: "CERT-In",
           sourceUrl: "https://www.cert-in.org.in/",
           needsChecking: false
+        }
+      ]
+    },
+
+    // Are your calls being forwarded? page
+    callForwarding: {
+      backToHome: "← Back to Home",
+      heading: "Are your calls being forwarded?",
+      helper:
+        "Pick your mobile operator to see how to check and stop call forwarding.",
+      callerWarningTitle: "Warning: Never dial codes a caller gives you",
+      callerWarningBody:
+        "Never dial *21*, *61*, *67*, or *401* followed by a phone number because a caller asked you to. That forwards your calls (and voice OTPs) to the scammer.",
+      limitNote:
+        "Important: Checking call forwarding can only show network call diversions. It CANNOT detect call tapping or spyware.",
+      operatorHeading: "1. Pick your mobile operator",
+      copyLabel: "Copy",
+      copiedLabel: "Copied!",
+      settingsTitle: "Phone settings route (menus vary by phone)",
+      settingsRoute:
+        "Open Phone app → Settings (3 dots) → Calls or Calling accounts → Call forwarding. Check Voice / Always forward / When busy / When unanswered / When unreachable.",
+      unknownHeading: "Found an unknown number?",
+      unknownSteps: [
+        {
+          text: "Turn off all call forwarding immediately using the stop code (##002# or *413) or in your phone's Call forwarding settings.",
+          sourceLabel: "Jio / Vi Official Support",
+          sourceUrl: "https://www.myvi.in/",
+          needsChecking: false
+        },
+        {
+          text: "Contact your mobile operator's official customer care to confirm forwarding is disabled on your SIM.",
+          sourceLabel: "Sanchar Saathi",
+          sourceUrl: "https://sancharsaathi.gov.in/",
+          needsChecking: true
+        },
+        {
+          text: "Check your bank, UPI, and email accounts for any unknown logins or transactions.",
+          sourceLabel: "RBI Guidelines",
+          sourceUrl: "https://www.rbi.org.in/",
+          needsChecking: false
+        },
+        {
+          text: "If any money was lost, call 1930 immediately and report at cybercrime.gov.in.",
+          sourceLabel: "National Cyber Crime Portal",
+          sourceUrl: "https://www.cybercrime.gov.in/",
+          needsChecking: false
+        }
+      ],
+      operators: [
+        {
+          id: "airtel",
+          name: "Airtel",
+          sourceLabel: "Airtel Official",
+          sourceUrl: "https://www.airtel.in/",
+          checkCodes: [
+            { code: "*#21#", desc: "Check all calls (unconditional)", needsChecking: false },
+            { code: "*#61#", desc: "Check when no answer", needsChecking: false },
+            { code: "*#62#", desc: "Check when unreachable", needsChecking: true },
+            { code: "*#67#", desc: "Check when busy", needsChecking: true }
+          ],
+          stopCode: { code: "##002#", desc: "Stop all call forwarding", needsChecking: false }
+        },
+        {
+          id: "jio",
+          name: "Jio",
+          sourceLabel: "Jio Official",
+          sourceUrl: "https://www.jio.com/",
+          checkCodes: [],
+          jioCheckNote:
+            "Jio does not use *#21# check codes. Check inside your Phone app's Call forwarding settings or the MyJio app (Profile → Mobile Settings → Service Settings → Call Forwarding).",
+          stopCode: { code: "*413", desc: "Stop all call forwarding on Jio", needsChecking: false }
+        },
+        {
+          id: "vi",
+          name: "Vi",
+          sourceLabel: "Vi Official",
+          sourceUrl: "https://www.myvi.in/",
+          checkCodes: [
+            { code: "*#21#", desc: "Check all calls (unconditional)", needsChecking: false },
+            { code: "*#61#", desc: "Check when no answer", needsChecking: true },
+            { code: "*#62#", desc: "Check when unreachable", needsChecking: true },
+            { code: "*#67#", desc: "Check when busy", needsChecking: true }
+          ],
+          stopCode: { code: "##002#", desc: "Stop all call forwarding", needsChecking: false }
+        },
+        {
+          id: "bsnl",
+          name: "BSNL",
+          sourceLabel: "BSNL Official",
+          sourceUrl: "https://www.bsnl.co.in/",
+          checkCodes: [
+            { code: "*#21#", desc: "Check all calls (unconditional)", needsChecking: true },
+            { code: "*#61#", desc: "Check when no answer", needsChecking: true },
+            { code: "*#62#", desc: "Check when unreachable", needsChecking: true },
+            { code: "*#67#", desc: "Check when busy", needsChecking: true }
+          ],
+          stopCode: { code: "##002#", desc: "Stop all call forwarding", needsChecking: true }
         }
       ]
     }

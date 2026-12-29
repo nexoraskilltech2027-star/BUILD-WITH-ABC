@@ -914,3 +914,54 @@ a {
   .skip-link, .emergency-bar, .back-link, .panic-grid, .panic-close-btn, .panic-nav-row, .panic-1930-always, #home-heading, #home-helper, #leak-choice-grid, #show-plan-btn, #scam-demo-section, #tools-section, #layers-section, .divider { display: none !important; }
   .panic-section, .panic-panel { border: none; box-shadow: none; background: #ffffff; color: #000000; }
 }
+
+/* Call Forwarding Code Rows */
+.code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 2px solid var(--ink-dark);
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.code-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.code-value {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  background-color: var(--card-peach);
+  padding: 2px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ink-dark);
+  margin-right: 8px;
+}
+
+.copy-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  background-color: var(--card-lavender);
+  color: var(--ink-dark);
+  border: 2px solid var(--ink-dark);
+  border-radius: 14px;
+  font-family: var(--font-main);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  transform: translateY(-1px);
+}
+
+.copy-btn:active {
+  transform: translateY(1px);
+}

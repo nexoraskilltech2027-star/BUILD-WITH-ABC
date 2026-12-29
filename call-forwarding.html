@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Are Your Calls Being Forwarded? — Leak Aftermath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="call-forwarding">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent emergency bar on every page -->
+  <div id="emergency-bar" class="emergency-bar" role="region" aria-label="Emergency help"></div>
+
+  <main id="main-content" class="container">
+    <a id="back-home-link" href="index.html" class="back-link"></a>
+
+    <header class="site-header">
+      <h1 id="cf-heading" class="site-title"></h1>
+      <p id="cf-helper" class="site-subtitle"></p>
+    </header>
+
+    <!-- Warning: never dial forwarding activation codes for a caller -->
+    <div id="cf-caller-warning" class="urgent-1930-box" role="alert"></div>
+
+    <!-- Limitation note: cannot detect call tapping or spyware -->
+    <div id="cf-limit-note" class="safety-note" role="note"></div>
+
+    <!-- Step 1: Pick operator -->
+    <section class="section-block" aria-labelledby="cf-op-heading">
+      <h2 id="cf-op-heading" class="section-heading"></h2>
+      <div id="cf-op-grid" class="choice-grid"></div>
+    </section>
+
+    <!-- Operator codes & phone settings -->
+    <div id="cf-details-container"></div>
+
+    <!-- If an unknown number is found -->
+    <section id="cf-unknown-section" class="result-card" aria-labelledby="cf-unknown-heading"></section>
+
+    <div class="stack-actions" style="margin-top: 24px;">
+      <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+    </div>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

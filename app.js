@@ -51,6 +51,7 @@ function initEmergencyBar() {
 function initPanicMode() {
   const otpBtn = document.getElementById("panic-otp-btn");
   const linkBtn = document.getElementById("panic-link-btn");
+  const callsBtn = document.getElementById("panic-calls-btn");
   const panel = document.getElementById("panic-panel");
   if (!otpBtn || !linkBtn || !panel) return;
 
@@ -59,6 +60,9 @@ function initPanicMode() {
   document.getElementById("panic-helper").textContent = pm.helper;
   otpBtn.textContent = pm.scenarios.otp.buttonLabel;
   linkBtn.textContent = pm.scenarios.badLink.buttonLabel;
+  if (callsBtn && pm.scenarios.calls) {
+    callsBtn.textContent = pm.scenarios.calls.buttonLabel;
+  }
 
   let activeKey = null;
   let stepIndex = 0;
@@ -69,6 +73,7 @@ function initPanicMode() {
     stepIndex = 0;
     otpBtn.setAttribute("aria-expanded", "false");
     linkBtn.setAttribute("aria-expanded", "false");
+    if (callsBtn) callsBtn.setAttribute("aria-expanded", "false");
   }
 
   function renderStep() {
@@ -80,6 +85,7 @@ function initPanicMode() {
 
     otpBtn.setAttribute("aria-expanded", String(activeKey === "otp"));
     linkBtn.setAttribute("aria-expanded", String(activeKey === "badLink"));
+    if (callsBtn) callsBtn.setAttribute("aria-expanded", String(activeKey === "calls"));
 
     let bodyHtml = "";
 
@@ -208,6 +214,7 @@ function initPanicMode() {
 
   otpBtn.addEventListener("click", () => startScenario("otp"));
   linkBtn.addEventListener("click", () => startScenario("badLink"));
+  if (callsBtn) callsBtn.addEventListener("click", () => startScenario("calls"));
 }
 
 /**
@@ -248,6 +255,10 @@ function initHomePage() {
   const spotScamBtn = document.getElementById("spot-scam-btn");
   if (spotScamBtn) {
     spotScamBtn.textContent = T.home.spotScamButton;
+  }
+  const callForwardBtn = document.getElementById("call-forward-btn");
+  if (callForwardBtn) {
+    callForwardBtn.textContent = T.home.callForwardButton;
   }
 
   // Inline interactive made-up scam message on Home page
@@ -1492,6 +1503,159 @@ function initEmailCheckPage() {
   });
 }
 
+/**
+ * Copies text to clipboard and briefly updates the button label.
+ */
+async function copyTextToClipboard(text, btn, copiedLabel, defaultLabel) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const tmp = document.createElement("textarea");
+      tmp.value = text;
+      tmp.style.position = "fixed";
+      tmp.style.opacity = "0";
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand("copy");
+      document.body.removeChild(tmp);
+    }
+    btn.textContent = copiedLabel;
+    setTimeout(() => {
+      btn.textContent = defaultLabel;
+    }, 1500);
+  } catch {
+    btn.textContent = defaultLabel;
+  }
+}
+
+/**
+ * Sets up the "Are your calls being forwarded?" page.
+ */
+function initCallForwardingPage() {
+  const opGrid = document.getElementById("cf-op-grid");
+  const detailsContainer = document.getElementById("cf-details-container");
+  const unknownSection = document.getElementById("cf-unknown-section");
+  if (!opGrid || !detailsContainer || !unknownSection) return;
+
+  const cf = T.callForwarding;
+  document.getElementById("back-home-link").textContent = cf.backToHome;
+  document.getElementById("cf-heading").textContent = cf.heading;
+  document.getElementById("cf-helper").textContent = cf.helper;
+  document.getElementById("cf-caller-warning").innerHTML = `
+    <h2>${cf.callerWarningTitle}</h2>
+    <p>${cf.callerWarningBody}</p>
+  `;
+  document.getElementById("cf-limit-note").textContent = cf.limitNote;
+  document.getElementById("cf-op-heading").textContent = cf.operatorHeading;
+
+  // Render unknown-number guidance
+  const unknownHtml = cf.unknownSteps
+    .map((s) => {
+      const badge = s.needsChecking
+        ? `<span class="needs-checking-badge">${T.results.needsCheckingLabel}</span>`
+        : "";
+      return `
+        <li>
+          <div>${s.text}</div>
+          <div class="source-row">
+            ${T.results.sourcePrefix}
+            <a href="${s.sourceUrl}" target="_blank" rel="noopener noreferrer">${s.sourceLabel}</a>
+            ${badge}
+          </div>
+        </li>
+      `;
+    })
+    .join("");
+
+  unknownSection.innerHTML = `
+    <h2 id="cf-unknown-heading" class="result-card-title">${cf.unknownHeading}</h2>
+    <ol class="risk-list">${unknownHtml}</ol>
+    <a href="tel:1930" class="btn btn-danger" style="margin-top: 12px;">Tap to Call 1930 (Helpline)</a>
+  `;
+
+  function renderOperator(opId) {
+    const op = cf.operators.find((o) => o.id === opId);
+    if (!op) return;
+
+    const checkHtml =
+      op.checkCodes.length > 0
+        ? op.checkCodes
+            .map((c) => {
+              const badge = c.needsChecking
+                ? `<span class="needs-checking-badge">${T.results.needsCheckingLabel}</span>`
+                : "";
+              return `
+                <div class="code-row">
+                  <div class="code-info">
+                    <span class="code-value">${c.code}</span>
+                    <span>${c.desc}</span> ${badge}
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="${c.code}">${cf.copyLabel}</button>
+                </div>
+              `;
+            })
+            .join("")
+        : `<p style="margin: 0 0 12px;">${op.jioCheckNote}</p>`;
+
+    const stopBadge = op.stopCode.needsChecking
+      ? `<span class="needs-checking-badge">${T.results.needsCheckingLabel}</span>`
+      : "";
+
+    detailsContainer.innerHTML = `
+      <section class="result-card clay-mint">
+        <h2 class="result-card-title">${op.name} — How to check &amp; stop</h2>
+        <h3 class="sub-heading">Check forwarding status (dial yourself)</h3>
+        ${checkHtml}
+
+        <h3 class="sub-heading">Stop all call forwarding</h3>
+        <div class="code-row">
+          <div class="code-info">
+            <span class="code-value">${op.stopCode.code}</span>
+            <span>${op.stopCode.desc}</span> ${stopBadge}
+          </div>
+          <button type="button" class="copy-btn" data-copy="${op.stopCode.code}">${cf.copyLabel}</button>
+        </div>
+
+        <h3 class="sub-heading">${cf.settingsTitle}</h3>
+        <p style="margin: 0 0 10px;">${cf.settingsRoute}</p>
+
+        <div class="source-row">
+          ${T.results.sourcePrefix}
+          <a href="${op.sourceUrl}" target="_blank" rel="noopener noreferrer">${op.sourceLabel}</a>
+        </div>
+      </section>
+    `;
+
+    detailsContainer.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyTextToClipboard(btn.dataset.copy, btn, cf.copiedLabel, cf.copyLabel);
+      });
+    });
+  }
+
+  cf.operators.forEach((op) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-card";
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = `
+      <span class="choice-check" aria-hidden="true"></span>
+      <span class="choice-text"><span>${op.name}</span></span>
+    `;
+    btn.addEventListener("click", () => {
+      opGrid.querySelectorAll(".choice-card").forEach((card) => {
+        card.setAttribute("aria-pressed", "false");
+        card.querySelector(".choice-check").textContent = "";
+      });
+      btn.setAttribute("aria-pressed", "true");
+      btn.querySelector(".choice-check").textContent = "✓";
+      renderOperator(op.id);
+    });
+    opGrid.appendChild(btn);
+  });
+}
+
 // Run shared + page-specific setup when the page loads
 document.addEventListener("DOMContentLoaded", () => {
   initEmergencyBar();
@@ -1514,5 +1678,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initImageCheckPage();
   } else if (page === "email-check") {
     initEmailCheckPage();
+  } else if (page === "call-forwarding") {
+    initCallForwardingPage();
   }
 });
