@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Has My Email Been Leaked? — Leak Aftermath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="email-check">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent emergency bar on every page -->
+  <div id="emergency-bar" class="emergency-bar" role="region" aria-label="Emergency help"></div>
+
+  <main id="main-content" class="container">
+    <a id="back-home-link" href="index.html" class="back-link"></a>
+
+    <header class="site-header">
+      <h1 id="ec-heading" class="site-title"></h1>
+      <p id="ec-helper" class="site-subtitle"></p>
+    </header>
+
+    <div id="ec-privacy-note" class="safety-note" role="note"></div>
+
+    <section class="card-box" aria-labelledby="ec-input-label">
+      <form id="ec-form" novalidate>
+        <label id="ec-input-label" for="ec-input" class="input-label"></label>
+        <input
+          type="email"
+          id="ec-input"
+          class="text-input"
+          autocomplete="off"
+          spellcheck="false"
+          style="margin-bottom: 14px;"
+        />
+
+        <label class="consent-row" for="ec-consent-chk">
+          <input type="checkbox" id="ec-consent-chk" class="checklist-checkbox" />
+          <span id="ec-consent-text"></span>
+        </label>
+
+        <button type="submit" id="ec-submit-btn" class="btn btn-primary"></button>
+        <p id="ec-error" class="error-text" role="alert" hidden></p>
+      </form>
+
+      <div id="ec-status-box" class="status-box" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <div id="ec-breaches-container"></div>
+    <div id="ec-actions-container"></div>
+
+    <p class="source-row" style="margin-top: 16px;">
+      <a id="ec-source-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </p>
+
+    <div class="stack-actions" style="margin-top: 24px;">
+      <a href="password-check.html" id="ec-pw-link" class="btn btn-secondary"></a>
+      <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+    </div>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leak Aftermath — What To Do After a Data Leak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent emergency bar on every page -->
+  <div id="emergency-bar" class="emergency-bar" role="region" aria-label="Emergency help"></div>
+
+  <main id="main-content" class="container">
+    <header class="site-header">
+      <div class="hero-row">
+        <div>
+          <p class="site-kicker">India Cyber Leak Response</p>
+          <h1 id="site-title" class="site-title">Leak Aftermath</h1>
+          <p id="site-subtitle" class="site-subtitle"></p>
+        </div>
+        <div class="hero-visual">
+          <svg
+            id="hero-shield-svg"
+            class="hero-svg is-animating"
+            viewBox="0 0 80 80"
+            role="img"
+            aria-label="Animated shield closing around data dots"
+          >
+            <!-- Shield halves -->
+            <path
+              class="hero-shield-left"
+              d="M40 10 L16 18 V38 C16 53 26 64 40 70 Z"
+              fill="none"
+              stroke="#bf6d15"
+              stroke-width="2.5"
+            />
+            <path
+              class="hero-shield-right"
+              d="M40 10 L64 18 V38 C64 53 54 64 40 70 Z"
+              fill="none"
+              stroke="#bf6d15"
+              stroke-width="2.5"
+            />
+            <!-- Data dots inside & drifting out -->
+            <circle cx="40" cy="36" r="3" fill="#ffffff" />
+            <circle cx="33" cy="44" r="2.5" fill="#c8c8c8" />
+            <circle cx="47" cy="44" r="2.5" fill="#c8c8c8" />
+            <circle class="dot-drift-1" cx="44" cy="29" r="2.5" fill="#f87171" />
+            <circle class="dot-drift-2" cx="35" cy="32" r="2.5" fill="#fbbf24" />
+          </svg>
+          <button
+            type="button"
+            id="hero-anim-toggle"
+            class="anim-pause-btn"
+            aria-pressed="false"
+          >
+            Pause animation
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="privacy-note" class="safety-note" role="note"></div>
+
+    <section id="panic-section" class="panic-section" aria-labelledby="panic-heading">
+      <h2 id="panic-heading" class="panic-heading"></h2>
+      <p id="panic-helper" class="panic-helper"></p>
+      <div class="panic-grid">
+        <button type="button" id="panic-otp-btn" class="panic-choice-btn" aria-expanded="false"></button>
+        <button type="button" id="panic-link-btn" class="panic-choice-btn" aria-expanded="false"></button>
+      </div>
+      <div id="panic-panel" class="panic-panel" hidden></div>
+    </section>
+
+    <section aria-labelledby="home-heading">
+      <h2 id="home-heading" class="section-heading"></h2>
+      <p id="home-helper" class="section-helper"></p>
+
+      <div id="leak-choice-grid" class="choice-grid"></div>
+
+      <div class="stack-actions">
+        <button type="button" id="show-plan-btn" class="btn btn-primary"></button>
+        <p id="home-error" class="error-text" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="scam-demo-section" class="section-block" aria-labelledby="scam-demo-heading">
+      <h2 id="scam-demo-heading" class="section-heading"></h2>
+      <p id="scam-demo-helper" class="section-helper"></p>
+      <div id="scam-demo-box" class="card-box"></div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="tools-section" class="section-block" aria-labelledby="pw-check-heading">
+      <h2 id="pw-check-heading" class="section-heading"></h2>
+      <p id="pw-check-desc" class="section-helper"></p>
+      <ol class="tool-list">
+        <li class="tool-item">
+          <span class="tool-num">01 // PASSWORD CHECK</span>
+          <p class="tool-desc">Hash in your browser. Only the first 5 characters are sent.</p>
+          <a id="pw-check-btn" href="password-check.html" class="btn btn-secondary"></a>
+        </li>
+        <li class="tool-item">
+          <span class="tool-num">02 // EMAIL BREACH CHECK</span>
+          <p class="tool-desc">See which known leaks included your email address.</p>
+          <a id="email-check-btn" href="email-check.html" class="btn btn-secondary"></a>
+        </li>
+        <li class="tool-item">
+          <span class="tool-num">03 // LINK CHECK</span>
+          <p class="tool-desc">Inspect a suspicious link without opening it.</p>
+          <a id="link-check-btn" href="link-check.html" class="btn btn-secondary"></a>
+        </li>
+        <li class="tool-item">
+          <span class="tool-num">04 // IMAGE CHECK</span>
+          <p class="tool-desc">Check camera details, Content Credentials, and AI signs.</p>
+          <a id="image-check-btn" href="image-check.html" class="btn btn-secondary"></a>
+        </li>
+        <li class="tool-item">
+          <span class="tool-num">05 // EVIDENCE CHECKLIST</span>
+          <p class="tool-desc">Tick off what to save before reporting a scam.</p>
+          <a id="evidence-btn" href="evidence.html" class="btn btn-secondary"></a>
+        </li>
+        <li class="tool-item">
+          <span class="tool-num">06 // SCAM PRACTICE</span>
+          <p class="tool-desc">Try 8 made-up messages to learn common warning signs.</p>
+          <a id="spot-scam-btn" href="spot-scam.html" class="btn btn-secondary"></a>
+        </li>
+      </ol>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="layers-section" class="section-block" aria-labelledby="layers-heading">
+      <h2 id="layers-heading" class="section-heading"></h2>
+      <p id="layers-helper" class="section-helper"></p>
+      <div id="layers-grid" class="layers-grid"></div>
+    </section>
+  </main>
+
+  <!-- Load content first, then app logic -->
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
