@@ -235,31 +235,23 @@ function initHomePage() {
   submitBtn.textContent = T.home.submitButton;
   document.getElementById("pw-check-heading").textContent = T.home.passwordCheckHeading;
   document.getElementById("pw-check-desc").textContent = T.home.passwordCheckDesc;
-  document.getElementById("pw-check-btn").textContent = T.home.passwordCheckButton;
-  const linkCheckBtn = document.getElementById("link-check-btn");
-  if (linkCheckBtn) {
-    linkCheckBtn.textContent = T.home.linkCheckButton;
+  function setToolLabel(id, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const titleEl = el.querySelector(".tool-title");
+    if (titleEl) {
+      titleEl.textContent = text;
+    } else {
+      el.textContent = text;
+    }
   }
-  const emailCheckBtn = document.getElementById("email-check-btn");
-  if (emailCheckBtn) {
-    emailCheckBtn.textContent = T.home.emailCheckButton;
-  }
-  const imageCheckBtn = document.getElementById("image-check-btn");
-  if (imageCheckBtn) {
-    imageCheckBtn.textContent = T.home.imageCheckButton;
-  }
-  const evidenceBtn = document.getElementById("evidence-btn");
-  if (evidenceBtn) {
-    evidenceBtn.textContent = T.home.evidenceButton;
-  }
-  const spotScamBtn = document.getElementById("spot-scam-btn");
-  if (spotScamBtn) {
-    spotScamBtn.textContent = T.home.spotScamButton;
-  }
-  const callForwardBtn = document.getElementById("call-forward-btn");
-  if (callForwardBtn) {
-    callForwardBtn.textContent = T.home.callForwardButton;
-  }
+  setToolLabel("pw-check-btn", T.home.passwordCheckButton);
+  setToolLabel("link-check-btn", T.home.linkCheckButton);
+  setToolLabel("email-check-btn", T.home.emailCheckButton);
+  setToolLabel("image-check-btn", T.home.imageCheckButton);
+  setToolLabel("evidence-btn", T.home.evidenceButton);
+  setToolLabel("spot-scam-btn", T.home.spotScamButton);
+  setToolLabel("call-forward-btn", T.home.callForwardButton);
 
   // Inline interactive made-up scam message on Home page
   const demoBox = document.getElementById("scam-demo-box");
@@ -352,6 +344,27 @@ function initHomePage() {
       heroToggle.setAttribute("aria-pressed", String(isPaused));
       heroToggle.textContent = isPaused ? "Play animation" : "Pause animation";
     });
+  }
+
+  // Smooth scroll reveals for sections
+  const revealEls = document.querySelectorAll(".reveal-on-scroll");
+  if (revealEls.length > 0) {
+    if ("IntersectionObserver" in window) {
+      const revObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => revObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-revealed"));
+    }
   }
 
   // Track which items the user selected

@@ -6,7 +6,7 @@
   <title>Leak Aftermath — What To Do After a Data Leak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="home">
@@ -16,49 +16,63 @@
   <div id="emergency-bar" class="emergency-bar" role="region" aria-label="Emergency help"></div>
 
   <main id="main-content" class="container">
-    <header class="site-header">
-      <div class="hero-row">
-        <div>
+    <header class="hero-card glass-panel">
+      <div class="hero-grid">
+        <div class="hero-copy">
           <p class="site-kicker">India Cyber Leak Response</p>
-          <h1 id="site-title" class="site-title">Leak Aftermath</h1>
+          <h1 id="site-title" class="site-title gradient-text">Leak Aftermath</h1>
           <p id="site-subtitle" class="site-subtitle"></p>
+          <div class="hero-cta-row">
+            <a href="#panic-section" class="btn btn-primary">Open Panic Mode</a>
+            <a href="tel:1930" class="btn btn-danger">Call 1930 Helpline</a>
+          </div>
+          <div style="margin-top: 14px;">
+            <button
+              type="button"
+              id="hero-anim-toggle"
+              class="anim-pause-btn"
+              aria-pressed="false"
+            >
+              Pause animation
+            </button>
+          </div>
         </div>
+
         <div class="hero-visual">
           <svg
             id="hero-shield-svg"
             class="hero-svg is-animating"
-            viewBox="0 0 80 80"
+            viewBox="0 0 160 160"
             role="img"
-            aria-label="Soft shield closing around data dots"
+            aria-label="Animated cybersecurity shield closing around data dots"
           >
+            <defs>
+              <linearGradient id="cyberShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(34,211,238,0.16)" stroke-width="1.5" stroke-dasharray="6 6" />
             <path
               class="hero-shield-left"
-              d="M40 10 L16 18 V38 C16 53 26 64 40 70 Z"
-              fill="#e4e9f2"
-              stroke="#2449b8"
-              stroke-width="2.5"
+              d="M80 18 L30 34 V76 C30 108 51 130 80 142 Z"
+              fill="rgba(34, 211, 238, 0.08)"
+              stroke="url(#cyberShieldGrad)"
+              stroke-width="3"
             />
             <path
               class="hero-shield-right"
-              d="M40 10 L64 18 V38 C64 53 54 64 40 70 Z"
-              fill="#e4e9f2"
-              stroke="#2449b8"
-              stroke-width="2.5"
+              d="M80 18 L130 34 V76 C130 108 109 130 80 142 Z"
+              fill="rgba(167, 139, 250, 0.08)"
+              stroke="url(#cyberShieldGrad)"
+              stroke-width="3"
             />
-            <circle cx="40" cy="36" r="3.5" fill="#1e2433" />
-            <circle cx="32" cy="45" r="2.5" fill="#2449b8" />
-            <circle cx="48" cy="45" r="2.5" fill="#2449b8" />
-            <circle class="dot-drift-1" cx="44" cy="28" r="2.5" fill="#b3261e" />
-            <circle class="dot-drift-2" cx="35" cy="30" r="2.5" fill="#b3261e" />
+            <circle cx="80" cy="74" r="7" fill="#22d3ee" />
+            <circle cx="62" cy="92" r="5" fill="#a78bfa" />
+            <circle cx="98" cy="92" r="5" fill="#a78bfa" />
+            <circle class="dot-drift-1" cx="92" cy="54" r="5" fill="#ef4444" />
+            <circle class="dot-drift-2" cx="68" cy="58" r="5" fill="#22d3ee" />
           </svg>
-          <button
-            type="button"
-            id="hero-anim-toggle"
-            class="anim-pause-btn"
-            aria-pressed="false"
-          >
-            Pause animation
-          </button>
         </div>
       </div>
     </header>
@@ -98,78 +112,101 @@
 
     <hr class="divider" />
 
-    <section id="tools-section" class="section-block" aria-labelledby="pw-check-heading">
+    <section id="tools-section" class="section-block reveal-on-scroll" aria-labelledby="pw-check-heading">
       <h2 id="pw-check-heading" class="section-heading"></h2>
       <p id="pw-check-desc" class="section-helper"></p>
-      <ol class="tool-list">
-        <li class="tool-item">
-          <div class="tool-header">
-            <svg class="tool-clay-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="9" y="18" width="22" height="16" rx="6" fill="#e4e9f2" stroke="#2449b8" stroke-width="2" />
-              <path d="M14 18 V13 A6 6 0 0 1 26 13 V18" fill="none" stroke="#1e2433" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="20" cy="26" r="2.5" fill="#2449b8" />
-            </svg>
-            <span class="tool-num">01 // PASSWORD CHECK</span>
-          </div>
-          <p class="tool-desc">Hash in your browser. Only the first 5 characters are sent.</p>
-          <a id="pw-check-btn" href="password-check.html" class="btn btn-secondary"></a>
-        </li>
-        <li class="tool-item">
-          <div class="tool-header">
-            <svg class="tool-clay-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="5" y="10" width="30" height="20" rx="6" fill="#e4e9f2" stroke="#2449b8" stroke-width="2" />
-              <path d="M7 13 L20 22 L33 13" fill="none" stroke="#1e2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="tool-num">02 // EMAIL BREACH CHECK</span>
-          </div>
-          <p class="tool-desc">See which known leaks included your email address.</p>
-          <a id="email-check-btn" href="email-check.html" class="btn btn-secondary"></a>
-        </li>
-        <li class="tool-item">
-          <div class="tool-header">
-            <svg class="tool-clay-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="7" y="16" width="16" height="9" rx="4.5" transform="rotate(-30 15 20)" fill="#e4e9f2" stroke="#2449b8" stroke-width="2" />
-              <rect x="17" y="15" width="16" height="9" rx="4.5" transform="rotate(-30 25 19)" fill="#e4e9f2" stroke="#1e2433" stroke-width="2" />
-            </svg>
-            <span class="tool-num">03 // LINK CHECK</span>
-          </div>
-          <p class="tool-desc">Inspect a suspicious link without opening it.</p>
-          <a id="link-check-btn" href="link-check.html" class="btn btn-secondary"></a>
-        </li>
-        <li class="tool-item">
-          <div class="tool-header">
-            <svg class="tool-clay-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="6" y="8" width="28" height="24" rx="6" fill="#e4e9f2" stroke="#2449b8" stroke-width="2" />
-              <circle cx="15" cy="16" r="3" fill="#b3261e" />
-              <path d="M9 28 L17 20 L23 25 L27 22 L32 28 Z" fill="#1e2433" />
-            </svg>
-            <span class="tool-num">04 // IMAGE CHECK</span>
-          </div>
-          <p class="tool-desc">Check camera details, Content Credentials, and AI signs.</p>
-          <a id="image-check-btn" href="image-check.html" class="btn btn-secondary"></a>
-        </li>
-        <li class="tool-item">
-          <div class="tool-header">
-            <span class="tool-num">05 // EVIDENCE CHECKLIST</span>
-          </div>
-          <p class="tool-desc">Tick off what to save before reporting a scam.</p>
-          <a id="evidence-btn" href="evidence.html" class="btn btn-secondary"></a>
-        </li>
-        <li class="tool-item">
-          <div class="tool-header">
-            <span class="tool-num">06 // SCAM PRACTICE</span>
-          </div>
-          <p class="tool-desc">Try 8 made-up messages to learn common warning signs.</p>
-          <a id="spot-scam-btn" href="spot-scam.html" class="btn btn-secondary"></a>
-        </li>
-        <li class="tool-item">
-          <div class="tool-header">
-            <span class="tool-num">07 // CALL FORWARDING</span>
-          </div>
-          <p class="tool-desc">Check if your calls are forwarded and learn how to stop it.</p>
-          <a id="call-forward-btn" href="call-forwarding.html" class="btn btn-secondary"></a>
-        </li>
-      </ol>
+      <div class="tools-grid">
+        <a id="pw-check-btn" href="password-check.html" class="tool-card tool-cyan">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="9" y="18" width="22" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <path d="M14 18 V13 A6 6 0 0 1 26 13 V18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="20" cy="25" r="2" fill="currentColor" />
+          </svg>
+          <span class="tool-title">Check my password</span>
+          <span class="tool-desc">Hash in your browser; only 5 chars sent.</span>
+        </a>
+
+        <a id="email-check-btn" href="email-check.html" class="tool-card tool-violet">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="5" y="10" width="30" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <path d="M7 13 L20 22 L33 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="tool-title">Check my email</span>
+          <span class="tool-desc">See which known breaches included it.</span>
+        </a>
+
+        <a id="link-check-btn" href="link-check.html" class="tool-card tool-sky">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="7" y="16" width="16" height="9" rx="4.5" transform="rotate(-30 15 20)" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <rect x="17" y="15" width="16" height="9" rx="4.5" transform="rotate(-30 25 19)" fill="none" stroke="currentColor" stroke-width="2.2" />
+          </svg>
+          <span class="tool-title">Check a link</span>
+          <span class="tool-desc">Inspect a suspicious URL without opening it.</span>
+        </a>
+
+        <a id="image-check-btn" href="image-check.html" class="tool-card tool-emerald">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="6" y="8" width="28" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="15" cy="16" r="2.5" fill="currentColor" />
+            <path d="M9 28 L17 20 L23 25 L27 22 L32 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+          <span class="tool-title">Check an image</span>
+          <span class="tool-desc">Inspect EXIF, C2PA, and AI-generation signs.</span>
+        </a>
+
+        <a id="evidence-btn" href="evidence.html" class="tool-card tool-amber">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="9" y="7" width="22" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <path d="M14 16 L18 20 L26 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="14" y1="25" x2="26" y2="25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="tool-title">Save my evidence</span>
+          <span class="tool-desc">Tick off proof to keep before reporting.</span>
+        </a>
+
+        <a id="spot-scam-btn" href="spot-scam.html" class="tool-card tool-pink">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M7 10 H33 V26 H17 L10 32 V26 H7 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <line x1="20" y1="14" x2="20" y2="20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="20" cy="23" r="1.2" fill="currentColor" />
+          </svg>
+          <span class="tool-title">Practice spotting scams</span>
+          <span class="tool-desc">Try 8 made-up messages and warning signs.</span>
+        </a>
+
+        <a id="call-forward-btn" href="call-forwarding.html" class="tool-card tool-indigo">
+          <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M12 10 C10 10 9 12 9 14 C9 24 16 31 26 31 C28 31 30 30 30 28 L27 23 L23 25 C20 23 17 20 15 17 L17 13 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M23 11 H31 M28 8 L31 11 L28 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="tool-title">Check call forwarding</span>
+          <span class="tool-desc">See Airtel, Jio, Vi &amp; BSNL check/stop codes.</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="how-section" class="section-block reveal-on-scroll" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="section-heading">How it works</h2>
+      <p class="section-helper">Three simple steps without storing any personal data:</p>
+      <div class="layers-grid">
+        <article class="glass-panel" style="padding: 20px;">
+          <span class="step-tag">01 // PICK</span>
+          <h3 style="margin: 6px 0;">Select what leaked</h3>
+          <p class="tool-desc">Choose leaked items or use Panic Mode if you need urgent help.</p>
+        </article>
+        <article class="glass-panel" style="padding: 20px;">
+          <span class="step-tag">02 // CHECK</span>
+          <h3 style="margin: 6px 0;">Verify safely</h3>
+          <p class="tool-desc">Run privacy-first checks for passwords, emails, links, or images.</p>
+        </article>
+        <article class="glass-panel" style="padding: 20px;">
+          <span class="step-tag">03 // ACT</span>
+          <h3 style="margin: 6px 0;">Follow official steps</h3>
+          <p class="tool-desc">Lock accounts, save evidence, or call 1930 if money was lost.</p>
+        </article>
+      </div>
     </section>
 
     <hr class="divider" />
